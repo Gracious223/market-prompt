@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Market Prompt — Issue No. 182 — 2 December 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e8e4d8;
+      font-family: 'Inter', sans-serif;
+      color: #1a1a2e;
+      padding: 40px 20px;
+    }
+
+    /* Square, bordered container */
+    .wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      border: 2px solid #1a1a2e;
+      box-shadow: 6px 6px 0px #1a1a2e;
+      background: #fffdf7;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      background: linear-gradient(160deg, #1a1a2e 0%, #2a2a4e 100%);
+      padding: 44px 48px 36px;
+      text-align: center;
+    }
+
+    .masthead::after {
+      content: '';
+      display: block;
+      width: 80px; height: 1px;
+      background: linear-gradient(to right, transparent, #c9a96e, transparent);
+      margin: 24px auto 0;
+    }
+
+    .masthead .overline {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: #c9a96e; margin-bottom: 14px;
+    }
+
+    .masthead h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 88px; color: #f9f5ec; line-height: 1;
+      text-shadow: 0 2px 20px rgba(201,169,110,0.25);
+    }
+
+    .masthead .subtitle {
+      font-size: 11px; font-weight: 500;
+      color: #d4d0e8;
+      letter-spacing: 3px; text-transform: uppercase; margin-top: 10px;
+    }
+
+    .masthead .meta-row {
+      display: flex; justify-content: center;
+      align-items: center; gap: 18px; margin-top: 20px;
+    }
+
+    .masthead .meta-row span {
+      font-size: 11px; font-weight: 500;
+      color: #c8c8e4;
+      letter-spacing: 1.5px; text-transform: uppercase;
+    }
+
+    .masthead .meta-row .sep {
+      width: 4px; height: 4px;
+      background: #c9a96e; border-radius: 50%;
+    }
+
+    /* ── DAILY BANNER ── */
+    .daily-banner {
+      background: #c9a96e;
+      padding: 11px 40px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 2px solid #1a1a2e;
+    }
+
+    .daily-banner p {
+      font-size: 12px; font-weight: 500; color: #1a1a2e; line-height: 1.4;
+    }
+
+    /* ── OPENING BAND ── */
+    .opening-band {
+      background: #ffffff;
+      padding: 24px 44px;
+      border-bottom: 1px solid #ddd9ce;
+      border-left: 5px solid #c9a96e;
+    }
+
+    .opening-band p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px; font-style: italic;
+      color: #1a1a2e; line-height: 1.65;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: #2a2a4e;
+      padding: 28px 44px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2px solid #1a1a2e;
+    }
+
+    .stat-item { text-align: center; padding: 0 12px; position: relative; }
+
+    .stat-item + .stat-item::before {
+      content: ''; position: absolute;
+      left: 0; top: 10%; height: 80%; width: 1px; background: #3a3a6a;
+    }
+
+    .stat-item .num {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px; color: #c9a96e; line-height: 1.15;
+    }
+
+    .stat-item .desc {
+      font-size: 10px; color: #a8a8c8; line-height: 1.5; margin-top: 4px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      padding: 32px 44px 0;
+      display: flex; align-items: center; gap: 14px;
+    }
+
+    .pill {
+      font-size: 8px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      padding: 5px 12px; white-space: nowrap;
+    }
+
+    .section-header .rule { flex: 1; height: 1px; }
+
+    .pill.gold    { background: #c9a96e; color: #1a1a2e; }
+    .pill.navy    { background: #2a2a4e; color: #f0ecd8; }
+    .pill.sage    { background: #2a5a3a; color: #c8ead0; }
+    .pill.crimson { background: #6a1a2a; color: #f0c8d0; }
+    .pill.slate   { background: #1a3a6a; color: #c8d8f0; }
+    .pill.violet  { background: #3a1a6a; color: #d8c8f0; }
+    .pill.teal    { background: #1a5a5a; color: #c8eaea; }
+
+    .rule.gold    { background: linear-gradient(to right, #c9a96e50, transparent); }
+    .rule.navy    { background: linear-gradient(to right, #2a2a4e40, transparent); }
+    .rule.sage    { background: linear-gradient(to right, #2a5a3a30, transparent); }
+    .rule.crimson { background: linear-gradient(to right, #6a1a2a30, transparent); }
+    .rule.slate   { background: linear-gradient(to right, #1a3a6a30, transparent); }
+    .rule.violet  { background: linear-gradient(to right, #3a1a6a30, transparent); }
+    .rule.teal    { background: linear-gradient(to right, #1a5a5a30, transparent); }
+
+    /* ── FEATURED STORY ── */
+    .featured {
+      margin: 20px 44px;
+      border: 1.5px solid #1a1a2e;
+      border-top: 4px solid #c9a96e;
+      background: #ffffff;
+    }
+
+    .featured-inner { padding: 24px 28px 20px; }
+
+    .kicker {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 8px;
+    }
+
+    .featured h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; font-weight: 600;
+      color: #1a1a2e; line-height: 1.25; margin-bottom: 10px;
+    }
+
+    .featured > .featured-inner > p,
+    .story-body > p {
+      font-size: 13px; line-height: 1.75;
+      color: #2a2a3e;
+      font-weight: 400;
+    }
+
+    /* ── CALLOUT BLOCKS ── */
+    .callouts { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+
+    .wim {
+      padding: 10px 14px;
+      border-left: 3px solid #c9a96e;
+      background: #fffbf0;
+    }
+
+    .wim .label, .research .label {
+      font-size: 8px; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px;
+    }
+
+    .wim .label { color: #a07830; }
+
+    .wim p {
+      font-size: 12px; color: #2a2a3e;
+      line-height: 1.6; font-style: italic;
+    }
+
+    .wim strong { color: #1a1a2e; font-style: normal; font-weight: 600; }
+
+    .research {
+      padding: 10px 14px;
+      border-left: 3px solid #2a2a4e;
+      background: #f2f3fa;
+    }
+
+    .research .label { color: #1a1a6e; }
+
+    .research ul { list-style: none; padding: 0; margin: 0; }
+
+    .research ul li {
+      font-size: 12px; color: #1a1a3e;
+      line-height: 1.65; font-weight: 400;
+      padding-left: 16px; position: relative;
+    }
+
+    .research ul li::before {
+      content: '→'; position: absolute; left: 0;
+      color: #c9a96e; font-size: 11px; font-weight: 700;
+    }
+
+    .featured a, .story-body a {
+      display: inline-block; margin-top: 10px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #c9a96e; text-decoration: none;
+      border-bottom: 1px solid #c9a96e60; padding-bottom: 1px;
+    }
+
+    /* ── STORY GRID ── */
+    .stories-grid { padding: 0 44px; }
+
+    .story {
+      padding: 22px 0;
+      border-bottom: 1px solid #ddd9ce;
+      display: grid;
+      grid-template-columns: 4px 1fr;
+      gap: 0 16px;
+    }
+
+    .story:last-child { border-bottom: none; }
+
+    .accent-bar { width: 4px; border-radius: 1px; align-self: stretch; }
+
+    .story-body .kicker { margin-bottom: 6px; }
+
+    .story-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px; font-weight: 600;
+      color: #1a1a2e; line-height: 1.3; margin-bottom: 8px;
+    }
+
+    /* Accent bar colours */
+    .bar-gold    { background: #c9a96e; }
+    .bar-navy    { background: #2a2a4e; }
+    .bar-sage    { background: #2a6a4a; }
+    .bar-crimson { background: #8a1a2e; }
+    .bar-slate   { background: #1a4a8a; }
+    .bar-violet  { background: #5a2a8a; }
+    .bar-teal    { background: #1a6a6a; }
+
+    /* Kicker colours */
+    .k-gold    { color: #8a6020; }
+    .k-sage    { color: #1a5a3a; }
+    .k-crimson { color: #8a1a2e; }
+    .k-slate   { color: #1a3a7a; }
+    .k-violet  { color: #4a1a7a; }
+    .k-navy    { color: #1a1a5e; }
+    .k-teal    { color: #0a5a5a; }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      margin: 4px 44px;
+      padding: 24px 36px;
+      background: #2a2a4e;
+      text-align: center;
+      border: 1.5px solid #1a1a2e;
+    }
+
+    .pull-quote::before {
+      content: '\201C';
+      font-family: 'Great Vibes', cursive;
+      font-size: 56px; color: #c9a96e;
+      line-height: 0.7; display: block; margin-bottom: 10px;
+    }
+
+    .pull-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px; font-style: italic;
+      color: #f0ecdE; line-height: 1.6;
+    }
+
+    .pull-quote cite {
+      display: block; margin-top: 12px;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #c9a96e; font-style: normal;
+    }
+
+    /* ── MARKETS 101 BOX ── */
+    .markets-box {
+      margin: 20px 44px;
+      border: 1.5px solid #1a1a2e;
+      border-top: 4px solid #2a2a4e;
+      background: #ffffff;
+    }
+
+    .markets-box-header {
+      background: #2a2a4e;
+      padding: 10px 22px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .markets-box-header span {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; color: #c9a96e;
+    }
+
+    .markets-box-body { padding: 20px 22px; }
+
+    .markets-box-body p {
+      font-size: 12px; color: #1a1a3e; line-height: 1.65;
+      margin-bottom: 14px; font-weight: 400;
+    }
+
+    .markets-box-body p:last-child { margin-bottom: 0; }
+
+    .markets-box-body strong { font-weight: 600; color: #1a1a2e; }
+
+    .term-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+
+    .term {
+      padding: 10px 12px;
+      background: #f4f3fa;
+      border-left: 3px solid #2a2a4e;
+    }
+
+    .term .t { font-size: 11px; font-weight: 700; color: #1a1a4e; margin-bottom: 3px; }
+    .term .d { font-size: 11px; color: #3a3a5a; line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: linear-gradient(160deg, #1a1a2e 0%, #2a2a4e 100%);
+      padding: 36px 44px;
+      text-align: center;
+      border-top: 2px solid #1a1a2e;
+    }
+
+    .footer .footer-logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 44px; color: #c9a96e;
+    }
+
+    .footer-rule {
+      width: 40px; height: 1px;
+      background: #3a3a6a; margin: 12px auto 16px;
+    }
+
+    .footer p {
+      font-size: 11px; color: #8888a8;
+      line-height: 1.9; font-weight: 400;
+    }
+
+    .footer .next {
+      margin-top: 14px; font-size: 10px;
+      color: #6868a0; letter-spacing: 2px; text-transform: uppercase;
+    }
+
+    .footer .next span { color: #c9a96e; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="overline">Intelligence Brief · AI · Markets · Product</div>
+    <h1>Market Prompt</h1>
+    <div class="subtitle">Daily Edition · AI in Public Markets</div>
+    <div class="meta-row">
+      <span>2 December 2026</span>
+      <div class="sep"></div>
+      <span>Issue No. 182</span>
+      <div class="sep"></div>
+      <span>10 Stories</span>
+    </div>
+  </div>
+
+  <!-- DAILY BANNER -->
+  <div class="daily-banner">
+    <p>⚡ <strong>Daily briefings are live</strong> — headline signals, model releases, and market-moving AI developments every morning. You're reading Issue 182.</p>
+  </div>
+
+  <!-- OPENING -->
+  <div class="opening-band">
+    <p>The FCA has drawn its line: AI agents moving money, arranging credit, or giving advice fall within UK financial regulation — no tech-company label will change that. Anthropic paused its next model for six weeks, citing safety requirements after a post-quantum cryptography breakthrough. And South Korea becomes the first major economy to draft legislation authorising AI agents to execute financial transactions on behalf of consumers. The question is no longer whether AI will reshape regulated finance — it's who sets the rules first.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="num">81%</div>
+      <div class="desc">Financial institutions scaling AI agents now or within 12 months — Creatio State of Enterprise AI, 2026</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">44%</div>
+      <div class="desc">Revenue growth premium for high-automation financial firms vs peers — Creatio, 2026</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">6 wks</div>
+      <div class="desc">Anthropic's self-imposed delay to its next model's pretraining — safety requirements, December 2026</div>
+    </div>
+  </div>
+
+  <!-- ═══ PUBLIC MARKETS ═══ -->
+  <div class="section-header">
+    <div class="pill gold">Public Markets</div>
+    <div class="rule gold"></div>
+  </div>
+
+  <div class="featured">
+    <div class="featured-inner">
+      <div class="kicker k-gold">Lead Story</div>
+      <h2>FCA: AI Agents Moving Money Fall Within UK Regulation — Consumer Duty Applies, Tech Label Offers No Shield</h2>
+      <p>FCA CEO Nikhil Rathi, speaking at a 30 November event, made clear that existing obligations — Consumer Duty, SM&CR, and operational resilience — apply fully when customers use AI agents with financial firms. Technology companies building agents that move money, arrange borrowing, or give investment advice may need FCA authorisation. Senior managers remain personally accountable for AI their firm deploys, including third-party tools. Poor practice examples include agents executing high-risk transactions without active consumer approval and agents that obscure their identity when accessing third-party financial data.</p>
+      <div class="callouts">
+        <div class="wim">
+          <div class="label">Why It Matters</div>
+          <p>This directly affects how your product is classified. <strong>An AI tool that "recommends" a trade or "assists" a rebalancing decision could already constitute a regulated activity under FSMA 2000.</strong> Classification is a product decision — not just a legal one — and must be in your PRD before you build.</p>
+        </div>
+        <div class="research">
+          <div class="label">Research &amp; Think About</div>
+          <ul>
+            <li>Read the FCA's agentic AI statement at fca.org.uk — focus on the poor practice examples; each is a product spec by inversion</li>
+            <li>Understand the difference between "arranging" and "advising" under FSMA 2000 — the line determines whether your tool needs authorisation</li>
+            <li>Ask your compliance team: does your product's AI output constitute a regulated communication or an ancillary service?</li>
+          </ul>
+        </div>
+      </div>
+      <a href="https://www.moneymarketing.co.uk/news/fca-warns-firms-over-consumer-duty-obligations-when-clients-use-ai-agents/">Read at Money Marketing →</a>
+    </div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-slate"></div>
+      <div class="story-body">
+        <div class="kicker k-slate">Global Regulation</div>
+        <h3>South Korea Drafts Legislation to Let AI Agents Execute Financial Transactions — First Major Economy to Move</h3>
+        <p>South Korea's FSC published its "MyData Development Plan for the AI Era" in August 2026, extending MyData from information retrieval to actual financial transaction execution by AI agents. It includes a framework for advance blanket consent when a service's scope, duration, and method are clearly defined. Requires amending the Credit Information Act — legislation not yet drafted.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>South Korea is ahead of the UK and US on agent-authorised execution. <strong>The consent and scope-definition mechanism it is designing — advance blanket consent with bounded parameters — is the precise architecture your product will eventually need to implement.</strong> Study it now.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read the FSC's June 2026 AI guidelines (fsc.go.kr) — the seven core principles they've built into their framework</li>
+              <li>What does "clearly defined scope and duration" mean for an AI agent you're building? Can you specify it?</li>
+              <li>Compare South Korea's consent model to the FCA's approach — where do they converge and diverge on agent accountability?</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.digitaltoday.co.kr/en/view/133461/ai-agent-based-financial-transactions-to-gain-momentum-as-south-korea-pushes-joint-public-private-ax">Read at Digital Today →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-gold"></div>
+      <div class="story-body">
+        <div class="kicker k-gold">Adoption Data</div>
+        <h3>81% of Financial Institutions Scaling AI Agents — but Only 34% Have a Governance Framework in Place</h3>
+        <p>Creatio's 2026 State of Enterprise AI Adoption (190+ financial services decision-makers) finds 81% are scaling or expect to scale AI agents within 12 months. High-automation firms see a 44% revenue growth premium over peers. The governance gap is stark: only 34% have fully established AI governance, and within that group, 72% feel confident about scaling — versus just 23% of those still developing a framework.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>The governance gap is the product gap. <strong>Firms that feel confident about scaling are almost entirely the ones that already built the governance layer first.</strong> As an internal AI PM, the product you build includes the governance architecture — not just the user interface.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read Creatio's report at ffnews.com — examine the gap between intent and production-readiness across firm sizes</li>
+              <li>What would an AI governance framework at your firm need to cover? Draft a one-page outline: accountability, audit trails, escalation paths</li>
+              <li>Research NIST AI RMF (Risk Management Framework) — the US standard for AI governance that financial firms are increasingly adopting</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://ffnews.com/thought-leadership/ai-agents-drive-revenue-growth-in-financial-services-as-81-of-firms-scale-adoption">Read at FF News →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PULL QUOTE -->
+  <div class="pull-quote">
+    <blockquote>If an agent is moving money, arranging credit or giving advice, it falls within our regulation.</blockquote>
+    <cite>FCA CEO Nikhil Rathi — November 2026</cite>
+  </div>
+
+  <!-- ═══ PUBLIC MARKETS 101 ═══ -->
+  <div class="section-header" style="margin-top:16px;">
+    <div class="pill teal">Public Markets 101</div>
+    <div class="rule teal"></div>
+  </div>
+
+  <div class="markets-box">
+    <div class="markets-box-header">
+      <span>Essential concepts for your role</span>
+    </div>
+    <div class="markets-box-body">
+      <p>Today's terms connect to the FCA's agent regulation story and the broader mechanics of how buy-side firms value assets, manage risk, and hold client money — foundational vocabulary for building credibly in this space.</p>
+      <div class="term-grid">
+        <div class="term">
+          <div class="t">Yield Curve</div>
+          <div class="d">A graph of interest rates across different bond maturities. When short-term rates exceed long-term ones, the curve "inverts" — a historically reliable recession indicator. Macro analysts and fixed income PMs watch it daily.</div>
+        </div>
+        <div class="term">
+          <div class="t">P/E Ratio</div>
+          <div class="d">Price-to-Earnings: share price divided by earnings per share. The most cited equity valuation multiple. AI tools that screen for mispriced stocks are often built on P/E and its variants (forward P/E, PEG ratio).</div>
+        </div>
+        <div class="term">
+          <div class="t">Short Selling</div>
+          <div class="d">Borrowing a security and selling it, expecting the price to fall before buying it back cheaper. AI hedge funds (like Situational Awareness) can flip from long to short rapidly — a key capability human traders struggle to match in speed.</div>
+        </div>
+        <div class="term">
+          <div class="t">Beta</div>
+          <div class="d">A stock's sensitivity to market movements. Beta of 1.0 moves with the market. Beta above 1.0 amplifies gains and losses. AI agents managing portfolios actively monitor and adjust aggregate beta within mandate constraints.</div>
+        </div>
+        <div class="term">
+          <div class="t">Custodian</div>
+          <div class="d">A financial institution that holds and safeguards client assets. All trades ultimately settle with a custodian. In agentic AI — where AI agents execute transactions — custodians are the operational chokepoint for authorisation and accountability.</div>
+        </div>
+        <div class="term">
+          <div class="t">NAV (Net Asset Value)</div>
+          <div class="d">The per-share value of a fund: total assets minus liabilities, divided by shares outstanding. Funds are bought and sold at NAV. AI tools that value fund holdings in real time are replacing manual end-of-day NAV calculations at scale.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ AGENTIC AI ═══ -->
+  <div class="section-header">
+    <div class="pill sage">Agentic AI</div>
+    <div class="rule sage"></div>
+  </div>
+
+  <div class="stories-grid">
+    <div class="story">
+      <div class="accent-bar bar-sage"></div>
+      <div class="story-body">
+        <div class="kicker k-sage">Research</div>
+        <h3>"The Self-Driving Portfolio": 44 AI Agents Running Institutional Asset Management — Governed by an Investment Policy Statement</h3>
+        <p>A 2026 arXiv paper (2604.02279) describes a fully agentic institutional asset management system in which 44 specialist agents produce capital market assumptions, build portfolios, and manage execution — all constrained and directed by the firm's Investment Policy Statement (IPS). Human oversight is preserved through the IPS as a binding governance document, not through human approval of individual trades.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>This is the architecture your product is building toward. <strong>The IPS-as-governance design solves the accountability question that the FCA and SEC are circling: humans set parameters, agents execute within them.</strong> This paper is the blueprint — read it before your next PRD.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read arXiv 2604.02279 — "The Self-Driving Portfolio" — focus on how the IPS constrains agent behaviour at product level</li>
+              <li>What is an Investment Policy Statement? Ask a portfolio manager — it typically covers asset allocation ranges, liquidity constraints, and risk limits</li>
+              <li>How would you encode an IPS as a machine-readable governance layer in your product? This is a real design problem worth sketching</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://arxiv.org/abs/2604.02279">Read on arXiv →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ REGULATION ═══ -->
+  <div class="section-header">
+    <div class="pill crimson">Regulation</div>
+    <div class="rule crimson"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-crimson"></div>
+      <div class="story-body">
+        <div class="kicker k-crimson">US Congress</div>
+        <h3>US Bank Regulators Warn AI Cyber Threats Growing — Third-Party AI Risk Rules Comment Deadline December 16</h3>
+        <p>At a December 2026 House Financial Services oversight hearing, federal prudential regulators (Fed, FDIC, OCC, NCUA) warned that frontier AI has dramatically accelerated identification of cyber vulnerabilities across the banking system. Proposed third-party risk guidance covering AI vendors is out for comment, with the deadline December 16, 2026 — a live regulatory moment for any firm using third-party AI in financial workflows.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Third-party risk rules apply to <strong>every AI vendor in your product stack</strong> — including foundation model providers. If your firm uses Claude, GPT, or Gemini as infrastructure, the firm's vendor risk team will need to assess them. Build this into your procurement and security review process now.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Search for the OCC/Fed/FDIC third-party risk guidance — understand what a compliant AI vendor assessment covers</li>
+              <li>Learn what "model risk management" means in a banking context — SR 11-7 guidance is the starting point</li>
+              <li>What due diligence would your firm's risk team need to approve a foundation model API in a production workflow?</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.pymnts.com/cryptocurrency/2026/bank-regulators-push-stablecoin-rules-while-warning-on-ai-risks/">Read at PYMNTS →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-crimson"></div>
+      <div class="story-body">
+        <div class="kicker k-crimson">UK · Multi-Regulator</div>
+        <h3>DRCF Coalition: Personal AI Agent Firms Must Comply with Existing Law — Regulators "Will Not Hesitate to Enforce"</h3>
+        <p>The Digital Regulation Cooperation Forum — FCA, CMA, ICO, and Ofcom acting jointly — issued guidance on 17 November warning that organisations deploying personal AI agents must comply with existing law across all four regulators' remits. It explicitly cautions that the coalition "will not hesitate to use their powers" where AI agents cause consumer harm. Developers are advised to engage early through regulatory sandbox programmes.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Four UK regulators speaking in unison is unusual and deliberate. <strong>Your product sits at the intersection of data protection (ICO), competition (CMA), financial conduct (FCA), and communications (Ofcom) — often simultaneously.</strong> The DRCF statement means you can be in breach of multiple regimes with a single product decision.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read the DRCF's November 2026 statement — identify which of the four regulators' remits your product is most exposed to</li>
+              <li>Understand GDPR Article 22: restrictions on automated individual decision-making — directly relevant to AI outputs that influence financial decisions</li>
+              <li>Research the ICO's AI and data protection guidance — data used to train or run your AI model may require a lawful basis under UK GDPR</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.lexisnexis.co.uk/legal/news/drcf-regulators-set-out-expectations-for-firms-launching-personal-ai-agents">Read at LexisNexis →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ FROM THE LABS ═══ -->
+  <div class="section-header">
+    <div class="pill navy">From the Labs</div>
+    <div class="rule navy"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-navy"></div>
+      <div class="story-body">
+        <div class="kicker k-navy">Anthropic</div>
+        <h3>Anthropic Delays Its Next Model by Six Weeks After Post-Quantum Cryptography Breakthrough</h3>
+        <p>CEO Dario Amodei announced on 1 December that pretraining of Anthropic's next model moves from November to January — a delay of at least six weeks. The firm published four papers on lattice-based post-quantum cryptography using unreleased Claude models. Amodei said the pause could extend if safety and security requirements are not met by January. Anthropic characterised the cryptographic results as "asymptotic and impractical at real-world key sizes."</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Anthropic is the only frontier lab to voluntarily delay a model release for safety reasons. <strong>That's a product and strategic signal: safety as a release gate, not a post-hoc check.</strong> For you as an AI PM, this is the governance model to study — build safety criteria into your launch checklist before you build the feature.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read Anthropic's cryptography papers on arXiv (arxiv.org/pdf/2611.27729) — understand what lattice-based post-quantum cryptography means for AI model security</li>
+              <li>What safety criteria would you require before shipping an AI feature to analysts who act on its outputs?</li>
+              <li>Research "model weight security" — why securing trained model weights matters as much as model capability for enterprise deployment</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://gulfnews.com/technology/anthropic-makes-cryptography-breakthrough-delays-new-ai-model-over-safety-1.500766999">Read at Gulf News →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-navy"></div>
+      <div class="story-body">
+        <div class="kicker k-navy">Google · Life Sciences</div>
+        <h3>Google's Gemma Model Discovers Potential Cancer Therapy Pathway — Biosimulation Enters AI's Strategic Frontier</h3>
+        <p>A Google and Yale team built Cell2Sentence-Scale 27B — a Gemma-family foundation model trained to understand the "language" of individual cells. The model proposed silmitasertib combined with low-dose interferon as a cancer therapy pathway, producing a roughly 50% increase in antigen presentation in human neuroendocrine cell models. Available on Hugging Face.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Domain-specific foundation models — trained on biological data, financial data, or legal documents — consistently outperform general-purpose models on specialist tasks. <strong>The architecture decision to build a finance-specific model vs. prompt a general one is the same decision Google made here.</strong> Study the trade-offs before defaulting to the API.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read the BloombergGPT paper (arXiv 2303.17564) — the finance equivalent of what Google did in biology: a domain-specific foundation model</li>
+              <li>When does fine-tuning a general model beat building a specialist one? Learn the trade-offs: data requirements, cost, latency, accuracy</li>
+              <li>Research what "few-shot" vs "fine-tuned" means — and when each is the right tool for a financial AI application</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://blog.google/technology/ai/google-gemma-ai-cancer-therapy-discovery/">Read at Google Blog →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ AI PRODUCT MANAGEMENT ═══ -->
+  <div class="section-header">
+    <div class="pill violet">AI Product Management</div>
+    <div class="rule violet"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-violet"></div>
+      <div class="story-body">
+        <div class="kicker k-violet">Hiring</div>
+        <h3>32% of AI PM Job Posts Now Require Evals Experience — Financial AI Context Turns This Into a Differentiator</h3>
+        <p>An analysis of 654 AI PM job descriptions in 2026 (Dexity) found 85% mention AI or ML, 32% now explicitly require model evaluation design experience. Vibe coding, agent design, context engineering, and RAG top the emerging skill lists. PMs who can design rigorous tests for model outputs — not just describe what they want the model to do — command a significant hiring premium.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>In finance, AI outputs drive real decisions with real liability. <strong>Evals are not an engineering task — they're a product spec.</strong> Defining what "correct" looks like for a portfolio summary or risk flag is the AI PM's job. Your physics/NLP background is a genuine edge here over career-track PMs.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read Dexity's AI PM skills breakdown at dexity.com — the specific job description language hiring teams are screening for in 2026</li>
+              <li>Build a simple eval: write 10 test cases for one AI feature you plan or own — what is your explicit pass/fail criterion for each?</li>
+              <li>Read Anthropic's model card for Claude — understand how capability evaluations are structured and what you would add for a financial context</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://dexity.com/intel/ai-product-management-in-2026-the-skills-that-actually-get-you-hired">Read at Dexity →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-violet"></div>
+      <div class="story-body">
+        <div class="kicker k-violet">Strategy</div>
+        <h3>The Governance Gap Is Your Product Opportunity — Internal AI PMs Who Bridge Policy and Product Are Scarce</h3>
+        <p>Creatio's data shows 66% of financial institutions lack a fully established AI governance framework — yet high-automation firms with governance are growing revenue 44% faster than peers. The bottleneck is not capital or intent — it's internal product capability that understands both the AI and the regulatory layer. That intersection is precisely where an AI PM in a buy-side firm sits.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>The 66% without governance frameworks are not waiting for technology to improve — they're waiting for <strong>someone who can translate between regulators, risk teams, engineers, and end users.</strong> That is your job description. The gap is the opportunity.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read the NIST AI Risk Management Framework (nist.gov/airmf) — the emerging US standard for AI governance that buy-side firms are adopting</li>
+              <li>Write a one-paragraph AI governance summary for your current product: who is accountable, what gets audited, how are errors escalated?</li>
+              <li>Research how Palantir's Foundry platform handles AI governance for financial clients — their audit trail and lineage design is the benchmark for institutional AI</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.creatio.com/company/news/25048">Read at Creatio →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">Market Prompt</div>
+    <div class="footer-rule"></div>
+    <p>
+      Market Prompt · AI in Public Markets<br/>
+      Daily briefings · Every weekday morning<br/>
+      <span style="color:#5858a0; font-family:monospace;">newsletters/2026-12-02.html</span>
+    </p>
+    <div class="next">Next edition · <span>3 December 2026</span></div>
+  </div>
+
+</div>
+</body>
+</html>
