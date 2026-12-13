@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Market Prompt — Issue No. 193 — 13 December 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e8e4d8;
+      font-family: 'Inter', sans-serif;
+      color: #1a1a2e;
+      padding: 40px 20px;
+    }
+
+    /* Square, bordered container */
+    .wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      border: 2px solid #1a1a2e;
+      box-shadow: 6px 6px 0px #1a1a2e;
+      background: #fffdf7;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      background: linear-gradient(160deg, #1a1a2e 0%, #2a2a4e 100%);
+      padding: 44px 48px 36px;
+      text-align: center;
+    }
+
+    .masthead::after {
+      content: '';
+      display: block;
+      width: 80px; height: 1px;
+      background: linear-gradient(to right, transparent, #c9a96e, transparent);
+      margin: 24px auto 0;
+    }
+
+    .masthead .overline {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: #c9a96e; margin-bottom: 14px;
+    }
+
+    .masthead h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 88px; color: #f9f5ec; line-height: 1;
+      text-shadow: 0 2px 20px rgba(201,169,110,0.25);
+    }
+
+    .masthead .subtitle {
+      font-size: 11px; font-weight: 500;
+      color: #d4d0e8;
+      letter-spacing: 3px; text-transform: uppercase; margin-top: 10px;
+    }
+
+    .masthead .meta-row {
+      display: flex; justify-content: center;
+      align-items: center; gap: 18px; margin-top: 20px;
+    }
+
+    .masthead .meta-row span {
+      font-size: 11px; font-weight: 500;
+      color: #c8c8e4;
+      letter-spacing: 1.5px; text-transform: uppercase;
+    }
+
+    .masthead .meta-row .sep {
+      width: 4px; height: 4px;
+      background: #c9a96e; border-radius: 50%;
+    }
+
+    /* ── DAILY BANNER ── */
+    .daily-banner {
+      background: #c9a96e;
+      padding: 11px 40px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 2px solid #1a1a2e;
+    }
+
+    .daily-banner p {
+      font-size: 12px; font-weight: 500; color: #1a1a2e; line-height: 1.4;
+    }
+
+    /* ── OPENING BAND ── */
+    .opening-band {
+      background: #ffffff;
+      padding: 24px 44px;
+      border-bottom: 1px solid #ddd9ce;
+      border-left: 5px solid #c9a96e;
+    }
+
+    .opening-band p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px; font-style: italic;
+      color: #1a1a2e; line-height: 1.65;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: #2a2a4e;
+      padding: 28px 44px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2px solid #1a1a2e;
+    }
+
+    .stat-item { text-align: center; padding: 0 12px; position: relative; }
+
+    .stat-item + .stat-item::before {
+      content: ''; position: absolute;
+      left: 0; top: 10%; height: 80%; width: 1px; background: #3a3a6a;
+    }
+
+    .stat-item .num {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px; color: #c9a96e; line-height: 1.15;
+    }
+
+    .stat-item .desc {
+      font-size: 10px; color: #a8a8c8; line-height: 1.5; margin-top: 4px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      padding: 32px 44px 0;
+      display: flex; align-items: center; gap: 14px;
+    }
+
+    .pill {
+      font-size: 8px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      padding: 5px 12px; white-space: nowrap;
+    }
+
+    .section-header .rule { flex: 1; height: 1px; }
+
+    .pill.gold    { background: #c9a96e; color: #1a1a2e; }
+    .pill.navy    { background: #2a2a4e; color: #f0ecd8; }
+    .pill.sage    { background: #2a5a3a; color: #c8ead0; }
+    .pill.crimson { background: #6a1a2a; color: #f0c8d0; }
+    .pill.slate   { background: #1a3a6a; color: #c8d8f0; }
+    .pill.violet  { background: #3a1a6a; color: #d8c8f0; }
+    .pill.teal    { background: #1a5a5a; color: #c8eaea; }
+
+    .rule.gold    { background: linear-gradient(to right, #c9a96e50, transparent); }
+    .rule.navy    { background: linear-gradient(to right, #2a2a4e40, transparent); }
+    .rule.sage    { background: linear-gradient(to right, #2a5a3a30, transparent); }
+    .rule.crimson { background: linear-gradient(to right, #6a1a2a30, transparent); }
+    .rule.slate   { background: linear-gradient(to right, #1a3a6a30, transparent); }
+    .rule.violet  { background: linear-gradient(to right, #3a1a6a30, transparent); }
+    .rule.teal    { background: linear-gradient(to right, #1a5a5a30, transparent); }
+
+    /* ── FEATURED STORY ── */
+    .featured {
+      margin: 20px 44px;
+      border: 1.5px solid #1a1a2e;
+      border-top: 4px solid #c9a96e;
+      background: #ffffff;
+    }
+
+    .featured-inner { padding: 24px 28px 20px; }
+
+    .kicker {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 8px;
+    }
+
+    .featured h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; font-weight: 600;
+      color: #1a1a2e; line-height: 1.25; margin-bottom: 10px;
+    }
+
+    .featured > .featured-inner > p,
+    .story-body > p {
+      font-size: 13px; line-height: 1.75;
+      color: #2a2a3e;
+      font-weight: 400;
+    }
+
+    /* ── CALLOUT BLOCKS ── */
+    .callouts { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+
+    .wim {
+      padding: 10px 14px;
+      border-left: 3px solid #c9a96e;
+      background: #fffbf0;
+    }
+
+    .wim .label, .research .label {
+      font-size: 8px; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px;
+    }
+
+    .wim .label { color: #a07830; }
+
+    .wim p {
+      font-size: 12px; color: #2a2a3e;
+      line-height: 1.6; font-style: italic;
+    }
+
+    .wim strong { color: #1a1a2e; font-style: normal; font-weight: 600; }
+
+    .research {
+      padding: 10px 14px;
+      border-left: 3px solid #2a2a4e;
+      background: #f2f3fa;
+    }
+
+    .research .label { color: #1a1a6e; }
+
+    .research ul { list-style: none; padding: 0; margin: 0; }
+
+    .research ul li {
+      font-size: 12px; color: #1a1a3e;
+      line-height: 1.65; font-weight: 400;
+      padding-left: 16px; position: relative;
+    }
+
+    .research ul li::before {
+      content: '→'; position: absolute; left: 0;
+      color: #c9a96e; font-size: 11px; font-weight: 700;
+    }
+
+    .featured a, .story-body a {
+      display: inline-block; margin-top: 10px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #c9a96e; text-decoration: none;
+      border-bottom: 1px solid #c9a96e60; padding-bottom: 1px;
+    }
+
+    /* ── STORY GRID ── */
+    .stories-grid { padding: 0 44px; }
+
+    .story {
+      padding: 22px 0;
+      border-bottom: 1px solid #ddd9ce;
+      display: grid;
+      grid-template-columns: 4px 1fr;
+      gap: 0 16px;
+    }
+
+    .story:last-child { border-bottom: none; }
+
+    .accent-bar { width: 4px; border-radius: 1px; align-self: stretch; }
+
+    .story-body .kicker { margin-bottom: 6px; }
+
+    .story-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px; font-weight: 600;
+      color: #1a1a2e; line-height: 1.3; margin-bottom: 8px;
+    }
+
+    /* Accent bar colours */
+    .bar-gold    { background: #c9a96e; }
+    .bar-navy    { background: #2a2a4e; }
+    .bar-sage    { background: #2a6a4a; }
+    .bar-crimson { background: #8a1a2e; }
+    .bar-slate   { background: #1a4a8a; }
+    .bar-violet  { background: #5a2a8a; }
+    .bar-teal    { background: #1a6a6a; }
+
+    /* Kicker colours */
+    .k-gold    { color: #8a6020; }
+    .k-sage    { color: #1a5a3a; }
+    .k-crimson { color: #8a1a2e; }
+    .k-slate   { color: #1a3a7a; }
+    .k-violet  { color: #4a1a7a; }
+    .k-navy    { color: #1a1a5e; }
+    .k-teal    { color: #0a5a5a; }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      margin: 4px 44px;
+      padding: 24px 36px;
+      background: #2a2a4e;
+      text-align: center;
+      border: 1.5px solid #1a1a2e;
+    }
+
+    .pull-quote::before {
+      content: '\201C';
+      font-family: 'Great Vibes', cursive;
+      font-size: 56px; color: #c9a96e;
+      line-height: 0.7; display: block; margin-bottom: 10px;
+    }
+
+    .pull-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px; font-style: italic;
+      color: #f0ecdE; line-height: 1.6;
+    }
+
+    .pull-quote cite {
+      display: block; margin-top: 12px;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #c9a96e; font-style: normal;
+    }
+
+    /* ── MARKETS 101 BOX ── */
+    .markets-box {
+      margin: 20px 44px;
+      border: 1.5px solid #1a1a2e;
+      border-top: 4px solid #2a2a4e;
+      background: #ffffff;
+    }
+
+    .markets-box-header {
+      background: #2a2a4e;
+      padding: 10px 22px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .markets-box-header span {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; color: #c9a96e;
+    }
+
+    .markets-box-body { padding: 20px 22px; }
+
+    .markets-box-body p {
+      font-size: 12px; color: #1a1a3e; line-height: 1.65;
+      margin-bottom: 14px; font-weight: 400;
+    }
+
+    .markets-box-body p:last-child { margin-bottom: 0; }
+
+    .markets-box-body strong { font-weight: 600; color: #1a1a2e; }
+
+    .term-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+
+    .term {
+      padding: 10px 12px;
+      background: #f4f3fa;
+      border-left: 3px solid #2a2a4e;
+    }
+
+    .term .t { font-size: 11px; font-weight: 700; color: #1a1a4e; margin-bottom: 3px; }
+    .term .d { font-size: 11px; color: #3a3a5a; line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: linear-gradient(160deg, #1a1a2e 0%, #2a2a4e 100%);
+      padding: 36px 44px;
+      text-align: center;
+      border-top: 2px solid #1a1a2e;
+    }
+
+    .footer .footer-logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 44px; color: #c9a96e;
+    }
+
+    .footer-rule {
+      width: 40px; height: 1px;
+      background: #3a3a6a; margin: 12px auto 16px;
+    }
+
+    .footer p {
+      font-size: 11px; color: #8888a8;
+      line-height: 1.9; font-weight: 400;
+    }
+
+    .footer .next {
+      margin-top: 14px; font-size: 10px;
+      color: #6868a0; letter-spacing: 2px; text-transform: uppercase;
+    }
+
+    .footer .next span { color: #c9a96e; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="overline">Intelligence Brief · AI · Markets · Product</div>
+    <h1>Market Prompt</h1>
+    <div class="subtitle">Daily Edition · AI in Public Markets</div>
+    <div class="meta-row">
+      <span>13 December 2026</span>
+      <div class="sep"></div>
+      <span>Issue No. 193</span>
+      <div class="sep"></div>
+      <span>12 Stories</span>
+    </div>
+  </div>
+
+  <!-- DAILY BANNER -->
+  <div class="daily-banner">
+    <p>⚡ <strong>Daily briefing</strong> — headline signals, model releases, and market-moving AI developments, every morning.</p>
+  </div>
+
+  <!-- OPENING -->
+  <div class="opening-band">
+    <p>The Fed raised rates to 4%–4.25% and signalled two more hikes in 2027, yet AI hyperscalers are barely blinking — creating a two-speed economy your analysts must navigate. The FCA drew a hard line: outsourcing an agentic AI tool doesn't outsource regulatory accountability. And six major labs are racing to close December with fresh model releases that could reshape your Q1 build priorities.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="num">50%</div>
+      <div class="desc">World's top 50 banks now disclosing active AI use cases — double the prior year</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">C$330M</div>
+      <div class="desc">RBC's reported AI enterprise value generated in fiscal 2026</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">65%</div>
+      <div class="desc">Reduction in manual portfolio workflow effort for asset managers deploying agentic AI</div>
+    </div>
+  </div>
+
+  <!-- ═══ PUBLIC MARKETS ═══ -->
+  <div class="section-header">
+    <div class="pill gold">Public Markets</div>
+    <div class="rule gold"></div>
+  </div>
+
+  <div class="featured">
+    <div class="featured-inner">
+      <div class="kicker k-gold">Lead Story</div>
+      <h2>Fed Raises to 4%–4.25% — AI Stocks Are Making Rate Strategy Complicated</h2>
+      <p>Chair Kevin Warsh defied White House pressure to cut, pushing 10-year yields above 5%. But Apollo's Torsten Slok argues the AI hyperscaler investment cycle is barely dented by borrowing costs — creating a two-speed economy where rate-sensitive sectors slow while AI capex booms unchecked.</p>
+      <div class="callouts">
+        <div class="wim">
+          <div class="label">Why It Matters</div>
+          <p>Your portfolio managers are navigating a market where AI sector dynamics are actively distorting rate transmission. <strong>Your AI tools need to surface this bifurcation clearly — not treat the market as uniform.</strong></p>
+        </div>
+        <div class="research">
+          <div class="label">Research &amp; Think About</div>
+          <ul>
+            <li>Understand the "dot plot" — why the Fed's rate projections move markets before the decision itself</li>
+            <li>Read Apollo's "The Daily Spark" — Slok's two-speed economy thesis is free and essential context</li>
+            <li>What data signal would tell your analysts the AI capex cycle is finally cooling?</li>
+          </ul>
+        </div>
+      </div>
+      <a href="https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html">Read at CNBC →</a>
+    </div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-gold"></div>
+      <div class="story-body">
+        <div class="kicker k-gold">Systemic Risk</div>
+        <h3>Fed Governor Waller: Banks' AI Financing Exposure Is His Biggest Worry</h3>
+        <p>Waller named banks' growing AI-related lending as his primary systemic concern — flagging risk concentration in data centre project finance and credit spread widening as AI capex accelerates.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Your analysts are evaluating the same AI infrastructure stocks regulators are now stress-testing. <strong>Credit concentration risk in AI is a real signal for portfolio risk management tools.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Learn what "credit spread widening" signals about market confidence in a sector</li>
+              <li>Ask a portfolio manager: how do they currently track AI capex concentration risk?</li>
+              <li>Research how project finance differs from corporate lending in AI infrastructure deals</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://cryptobriefing.com/fed-waller-banks-ai-financing-exposure/">Read analysis →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-gold"></div>
+      <div class="story-body">
+        <div class="kicker k-gold">Market Intelligence</div>
+        <h3>Half of World's Top 50 Banks Now Disclose Active AI Use Cases</h3>
+        <p>The share doubled year-on-year, yet only 7 banks report projected returns and just 4 report realised ROI. RBC is an outlier — C$330M of disclosed enterprise AI value in fiscal 2026.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Disclosure without ROI evidence is a gap you should not replicate. <strong>Build measurable value metrics into your product from day one — not as an afterthought.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Define 3 measurable success metrics for your current AI product before next sprint</li>
+              <li>RBC's C$330M figure — what output categories does it cover? Find the disclosure</li>
+              <li>Read: "AI in Banking Benchmarking 2026" — available via Evident Insights</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.bankingfinance.in/ai-bfsi-watch-for-december-2026.html">Read full roundup →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PULL QUOTE -->
+  <div class="pull-quote">
+    <blockquote>Outsourcing an agentic capability does not outsource regulatory accountability.</blockquote>
+    <cite>FCA — Our Approach to Agentic AI, November 2026</cite>
+  </div>
+
+  <!-- ═══ PUBLIC MARKETS 101 ═══ -->
+  <div class="section-header" style="margin-top:16px;">
+    <div class="pill teal">Public Markets 101</div>
+    <div class="rule teal"></div>
+  </div>
+
+  <div class="markets-box">
+    <div class="markets-box-header">
+      <span>Essential concepts for your role</span>
+    </div>
+    <div class="markets-box-body">
+      <p>With the Fed hiking rates and AI capex distorting credit markets, six core concepts help you follow what your analysts and portfolio managers are actually tracking this week.</p>
+      <div class="term-grid">
+        <div class="term">
+          <div class="t">Yield Curve</div>
+          <div class="d">A plot of bond yields across maturities (2yr, 5yr, 10yr, 30yr). An inverted curve (short rates above long rates) historically signals recession risk and is closely watched by portfolio managers.</div>
+        </div>
+        <div class="term">
+          <div class="t">Duration Risk</div>
+          <div class="d">A bond's sensitivity to interest rate changes. Longer duration = greater price drop when rates rise. With yields above 5%, duration is the central risk your fixed-income analysts are managing.</div>
+        </div>
+        <div class="term">
+          <div class="t">Credit Spread</div>
+          <div class="d">The yield gap between a corporate bond and a risk-free Treasury of the same maturity. Widens when markets fear default risk. Fed Governor Waller flagged AI-sector spread widening this week.</div>
+        </div>
+        <div class="term">
+          <div class="t">Beta</div>
+          <div class="d">A stock's volatility relative to the market. Beta &gt;1 means more volatile than the index; &lt;1 means less. AI hyperscalers currently carry high beta — amplifying both gains and losses.</div>
+        </div>
+        <div class="term">
+          <div class="t">NAV (Net Asset Value)</div>
+          <div class="d">Total assets minus liabilities, expressed per share. The standard valuation metric for funds. AI tools that improve NAV calculation speed or accuracy have clear buy-side value propositions.</div>
+        </div>
+        <div class="term">
+          <div class="t">P/E Ratio</div>
+          <div class="d">Price divided by earnings per share. High P/E signals high growth expectations — typical of AI stocks. Analysts use forward P/E (using projected earnings) to judge whether a stock is over- or under-valued.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ AGENTIC AI ═══ -->
+  <div class="section-header">
+    <div class="pill sage">Agentic AI</div>
+    <div class="rule sage"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-sage"></div>
+      <div class="story-body">
+        <div class="kicker k-sage">Payments Infrastructure</div>
+        <h3>AI Agent Payments: Banks Draw Battle Lines Over Authorised Card Use</h3>
+        <p>Capital One, Bank of America, and Citigroup are allowing AI agents to use authorised customer payment cards. JPMorgan is blocking agent-initiated card use entirely — creating a de facto standards battle over how agentic AI interacts with financial infrastructure.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Payments are the most sensitive touchpoint in any agentic finance product. <strong>What your agents can and cannot do with money is a product decision, a compliance decision, and a trust decision — all at once.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Map every action your agentic product takes that touches money or data with monetary value</li>
+              <li>Understand PSD2 and open banking rules — they define what agents can initiate in the EU/UK</li>
+              <li>What's the right human-in-the-loop threshold before an agent commits a financial action?</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.bankingnewsai.com/ai-agents-in-banking/announcements">Read more →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-sage"></div>
+      <div class="story-body">
+        <div class="kicker k-sage">Portfolio Management</div>
+        <h3>BCG: "Always-On" Agentic AI Turns Portfolio Reviews from Monthly to Continuous</h3>
+        <p>BCG published a framework for P&amp;C insurers: agentic AI enables dynamic, continuous portfolio rebalancing in place of monthly review cycles — with humans validating only high-impact decisions flagged by agents.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>The "monthly review" cycle is a workflow your product could compress. <strong>Continuous monitoring with exception-based human review is the architecture pattern worth designing toward.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read the BCG paper — map their insurer framework to the buy-side fund structure at your firm</li>
+              <li>Define "high-impact decision" for your users: what threshold requires human approval?</li>
+              <li>Research "exception-based supervision" in regulatory AI guidance — it's the design standard</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.bcg.com/publications/2026/agentic-ai-pc-insurance-portfolio-management">Read at BCG →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-sage"></div>
+      <div class="story-body">
+        <div class="kicker k-sage">Case Study</div>
+        <h3>65% Less Manual Work: Agentic AI in Asset Management Workflows</h3>
+        <p>NuWare published a case study: an asset manager deploying agentic AI for portfolio workflows cut manual effort by 65%. Design kept humans validating high-impact decisions; agents proposed and routed low-stakes tasks autonomously.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>65% is a credible benchmark — not 90%, not 20%. <strong>Use this number when scoping impact with stakeholders, and understand what category of tasks drove it.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Audit one analyst's workday: what percentage is high-cognition vs. routine routing?</li>
+              <li>Write the job stories for the 65% — what did the agent actually do? What remained human?</li>
+              <li>arXiv 2603.23300 — multi-agent portfolio screening with LLM + optimiser architecture</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://nuware.com/case-studies/ai-scaling-agentic-solutions/">Read case study →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ REGULATION ═══ -->
+  <div class="section-header">
+    <div class="pill crimson">Regulation</div>
+    <div class="rule crimson"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-crimson"></div>
+      <div class="story-body">
+        <div class="kicker k-crimson">FCA · UK</div>
+        <h3>FCA Publishes "Our Approach to Agentic AI" — Accountability Stays with the Firm</h3>
+        <p>The FCA's new dedicated guidance page confirms: existing frameworks apply to agentic AI, and outsourcing an agentic capability to a third-party vendor does not transfer regulatory accountability. No new rules — but the bar is now explicit.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Every agentic product you ship is your firm's liability, regardless of which model or vendor powers it. <strong>Accountability chains, audit trails, and human override mechanisms belong in your PRD, not in the vendor's documentation.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read the FCA guidance page in full — bookmark it as the regulatory baseline for your roadmap</li>
+              <li>Map your current product against SM&CR: who is the Senior Manager accountable for each AI output?</li>
+              <li>Write a one-page accountability RACI for your most agentic feature — who reviews, who is liable?</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.regulationtomorrow.com/2026/11/new-fca-webpage-our-approach-to-agentic-ai/">Read FCA analysis →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-crimson"></div>
+      <div class="story-body">
+        <div class="kicker k-crimson">SEC · US</div>
+        <h3>SEC FY2027 Exam Priorities: AI Governance and Deepfakes Are Now Standing Themes</h3>
+        <p>Published October 2026, effective from Q1 2027: SEC examiners will review AI governance frameworks, accuracy of AI representations in firm disclosures, and AI-enabled cyberthreats — including deepfakes and AI-generated phishing — across broker-dealers and investment advisers.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>If your firm is SEC-regulated, your AI product will now be in scope for examinations. <strong>"AI governance" in your PRD is no longer optional language — it is a regulatory examination criterion.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read the full SEC FY2027 exam priorities letter — Cleary Gottlieb's summary is the fastest route in</li>
+              <li>What would an SEC examiner ask to see from your product's AI governance documentation?</li>
+              <li>Research "AI governance frameworks" — NIST AI RMF is the emerging US standard</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.clearygottlieb.com/news-and-insights/publication-listing/sec-exam-priorities-2027-emphasize-ai-threats-collaboration-cross-agency-coordination">Read at Cleary →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ FROM THE LABS ═══ -->
+  <div class="section-header">
+    <div class="pill navy">From the Labs</div>
+    <div class="rule navy"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-navy"></div>
+      <div class="story-body">
+        <div class="kicker k-navy">Model Race</div>
+        <h3>Six Labs Racing to Ship December Releases — Anthropic Said to Be Finalising 2M-Token Claude</h3>
+        <p>Anthropic, Google, xAI, OpenAI, DeepSeek, and Zhipu are all reported to be finalising December model releases. Anthropic is said to be shipping Claude Sonnet 5.6 and Opus 5.6 with a 2-million token context window — a potential step-change for long-document analyst workflows.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>A 2M-token context window means ingesting an entire year of analyst notes, filings, and research in a single call. <strong>If confirmed, this reshapes what "research synthesis" can mean as a product feature.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Understand context windows: what is a token, and what does 2M tokens actually fit?</li>
+              <li>What analyst workflow at your firm would benefit most from full-document context — not chunked RAG?</li>
+              <li>Monitor Anthropic's news page this week — releases are expected before year-end</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.kucoin.com/news/flash/december-ai-model-race-anthropic-google-xai-deepseek-openai-and-zhipu-to-launch-new-models">Read more →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-navy"></div>
+      <div class="story-body">
+        <div class="kicker k-navy">Google</div>
+        <h3>Google Ships Gemini 4 Neon and Nano Banana 3 Image Editor in December Drop</h3>
+        <p>Google added Gemini 4 Neon to AI Mode for Pro/Ultra subscribers and shipped Nano Banana 3 on December 8 — bringing object-level image editing, transparent background removal, and multi-turn consistency to consumer and enterprise tiers.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Google is iterating on consumer-grade AI capabilities faster than enterprise integrations can absorb them. <strong>Track the gap between frontier consumer features and what your firm can actually deploy in a regulated environment.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Map the Google/Anthropic/OpenAI release cadence — how does it affect your model selection strategy?</li>
+              <li>Ask your engineering lead: what is the typical lag between a model release and production deployment at your firm?</li>
+              <li>Read LLM Gateway's model timeline — the fastest free view of the competitive release landscape</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://llmgateway.io/timeline">See model timeline →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ AI PRODUCT MANAGEMENT ═══ -->
+  <div class="section-header">
+    <div class="pill violet">AI Product Management</div>
+    <div class="rule violet"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-violet"></div>
+      <div class="story-body">
+        <div class="kicker k-violet">Career &amp; Skills</div>
+        <h3>Evals Are Now the Differentiator — 32% of AI PM Job Descriptions Now Demand It</h3>
+        <p>Analysis of 654 PM job descriptions: 85% mention AI/ML; 32% specifically demand evals experience. Dexity's 2026 hiring report finds that eval design is what separates candidates who "use AI" from those who can build accountable AI features at scale.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Your physics and NLP background is directly applicable here. <strong>Evals are structured experiments — and designing them for finance AI (accuracy, hallucination rate, citation quality) is a genuine PM edge in your space.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Read Dexity's full 2026 AI PM hiring report — it names the specific skills hiring managers screen for</li>
+              <li>Build one simple eval for your current product: define a test set, a scoring rubric, and a pass threshold</li>
+              <li>Research "LLM-as-judge" evals — the fastest way to scale evaluation without human labelling</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://dexity.com/intel/ai-product-management-in-2026-the-skills-that-actually-get-you-hired">Read hiring analysis →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-violet"></div>
+      <div class="story-body">
+        <div class="kicker k-violet">Skills</div>
+        <h3>The Top 2026 AI PM Technical Skills: Context Engineering, MCP, and Cost Modelling</h3>
+        <p>MCP standardisation, agentic AI design, context engineering, RAG, and cost/latency modelling are the most valued technical skills in AI PM job postings, per multiple 2026 hiring analyses. "Context engineering" — designing what goes into a prompt — is the fastest-rising new entrant.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>"Context engineering" is a PM skill, not an engineering one. <strong>What information your product passes to a model — and how it structures it — is a product decision that directly determines output quality.</strong></p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul>
+              <li>Learn what MCP (Model Context Protocol) is and why it is becoming the integration standard for agentic AI</li>
+              <li>Research "context engineering" — Anthropic's prompt engineering guide is the best starting point</li>
+              <li>Calculate the cost per query for your current product: tokens × model rate × queries per day</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.institutepm.com/knowledge-hub/ai-product-management-2026">Read skills breakdown →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">Market Prompt</div>
+    <div class="footer-rule"></div>
+    <p>
+      Market Prompt · AI in Public Markets<br/>
+      Daily briefings · Every morning<br/>
+      <span style="color:#5858a0; font-family:monospace;">newsletters/2026-12-13.html</span>
+    </p>
+    <div class="next">Next edition · <span>14 December 2026</span></div>
+  </div>
+
+</div>
+</body>
+</html>
