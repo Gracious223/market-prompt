@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Market Prompt — Issue No. 208 — 28 December 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e8e4d8;
+      font-family: 'Inter', sans-serif;
+      color: #1a1a2e;
+      padding: 40px 20px;
+    }
+
+    /* Square, bordered container */
+    .wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      border: 2px solid #1a1a2e;
+      box-shadow: 6px 6px 0px #1a1a2e;
+      background: #fffdf7;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      background: linear-gradient(160deg, #1a1a2e 0%, #2a2a4e 100%);
+      padding: 44px 48px 36px;
+      text-align: center;
+    }
+
+    .masthead::after {
+      content: '';
+      display: block;
+      width: 80px; height: 1px;
+      background: linear-gradient(to right, transparent, #c9a96e, transparent);
+      margin: 24px auto 0;
+    }
+
+    .masthead .overline {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: #c9a96e; margin-bottom: 14px;
+    }
+
+    .masthead h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 88px; color: #f9f5ec; line-height: 1;
+      text-shadow: 0 2px 20px rgba(201,169,110,0.25);
+    }
+
+    .masthead .subtitle {
+      font-size: 11px; font-weight: 500;
+      color: #d4d0e8; /* bright — was #7a7a9a */
+      letter-spacing: 3px; text-transform: uppercase; margin-top: 10px;
+    }
+
+    .masthead .meta-row {
+      display: flex; justify-content: center;
+      align-items: center; gap: 18px; margin-top: 20px;
+    }
+
+    .masthead .meta-row span {
+      font-size: 11px; font-weight: 500;
+      color: #c8c8e4; /* bright — was #5a5a7a */
+      letter-spacing: 1.5px; text-transform: uppercase;
+    }
+
+    .masthead .meta-row .sep {
+      width: 4px; height: 4px;
+      background: #c9a96e; border-radius: 50%;
+    }
+
+    /* ── DAILY BANNER ── */
+    .daily-banner {
+      background: #c9a96e;
+      padding: 11px 40px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 2px solid #1a1a2e;
+    }
+
+    .daily-banner p {
+      font-size: 12px; font-weight: 500; color: #1a1a2e; line-height: 1.4;
+    }
+
+    /* ── OPENING BAND ── */
+    .opening-band {
+      background: #ffffff;
+      padding: 24px 44px;
+      border-bottom: 1px solid #ddd9ce;
+      border-left: 5px solid #c9a96e;
+    }
+
+    .opening-band p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px; font-style: italic;
+      color: #1a1a2e; line-height: 1.65;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: #2a2a4e;
+      padding: 28px 44px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2px solid #1a1a2e;
+    }
+
+    .stat-item { text-align: center; padding: 0 12px; position: relative; }
+
+    .stat-item + .stat-item::before {
+      content: ''; position: absolute;
+      left: 0; top: 10%; height: 80%; width: 1px; background: #3a3a6a;
+    }
+
+    .stat-item .num {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px; color: #c9a96e; line-height: 1.15;
+    }
+
+    .stat-item .desc {
+      font-size: 10px; color: #a8a8c8; line-height: 1.5; margin-top: 4px;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      padding: 32px 44px 0;
+      display: flex; align-items: center; gap: 14px;
+    }
+
+    .pill {
+      font-size: 8px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      padding: 5px 12px; white-space: nowrap;
+    }
+
+    .section-header .rule { flex: 1; height: 1px; }
+
+    .pill.gold    { background: #c9a96e; color: #1a1a2e; }
+    .pill.navy    { background: #2a2a4e; color: #f0ecd8; }
+    .pill.sage    { background: #2a5a3a; color: #c8ead0; }
+    .pill.crimson { background: #6a1a2a; color: #f0c8d0; }
+    .pill.slate   { background: #1a3a6a; color: #c8d8f0; }
+    .pill.violet  { background: #3a1a6a; color: #d8c8f0; }
+    .pill.teal    { background: #1a5a5a; color: #c8eaea; }
+
+    .rule.gold    { background: linear-gradient(to right, #c9a96e50, transparent); }
+    .rule.navy    { background: linear-gradient(to right, #2a2a4e40, transparent); }
+    .rule.sage    { background: linear-gradient(to right, #2a5a3a30, transparent); }
+    .rule.crimson { background: linear-gradient(to right, #6a1a2a30, transparent); }
+    .rule.slate   { background: linear-gradient(to right, #1a3a6a30, transparent); }
+    .rule.violet  { background: linear-gradient(to right, #3a1a6a30, transparent); }
+    .rule.teal    { background: linear-gradient(to right, #1a5a5a30, transparent); }
+
+    /* ── FEATURED STORY ── */
+    .featured {
+      margin: 20px 44px;
+      border: 1.5px solid #1a1a2e;
+      border-top: 4px solid #c9a96e;
+      background: #ffffff;
+    }
+
+    .featured-inner { padding: 24px 28px 20px; }
+
+    .kicker {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 8px;
+    }
+
+    .featured h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; font-weight: 600;
+      color: #1a1a2e; line-height: 1.25; margin-bottom: 10px;
+    }
+
+    .featured > .featured-inner > p,
+    .story-body > p {
+      font-size: 13px; line-height: 1.75;
+      color: #2a2a3e; /* darker than before for readability */
+      font-weight: 400;
+    }
+
+    /* ── CALLOUT BLOCKS ── */
+    .callouts { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+
+    .wim {
+      padding: 10px 14px;
+      border-left: 3px solid #c9a96e;
+      background: #fffbf0;
+    }
+
+    .wim .label, .research .label {
+      font-size: 8px; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px;
+    }
+
+    .wim .label { color: #a07830; }
+
+    .wim p {
+      font-size: 12px; color: #2a2a3e;
+      line-height: 1.6; font-style: italic;
+    }
+
+    .wim strong { color: #1a1a2e; font-style: normal; font-weight: 600; }
+
+    .research {
+      padding: 10px 14px;
+      border-left: 3px solid #2a2a4e;
+      background: #f2f3fa;
+    }
+
+    .research .label { color: #1a1a6e; }
+
+    .research ul { list-style: none; padding: 0; margin: 0; }
+
+    .research ul li {
+      font-size: 12px; color: #1a1a3e;
+      line-height: 1.65; font-weight: 400;
+      padding-left: 16px; position: relative;
+    }
+
+    .research ul li::before {
+      content: '→'; position: absolute; left: 0;
+      color: #c9a96e; font-size: 11px; font-weight: 700;
+    }
+
+    .featured a, .story-body a {
+      display: inline-block; margin-top: 10px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #c9a96e; text-decoration: none;
+      border-bottom: 1px solid #c9a96e60; padding-bottom: 1px;
+    }
+
+    /* ── STORY GRID ── */
+    .stories-grid { padding: 0 44px; }
+
+    .story {
+      padding: 22px 0;
+      border-bottom: 1px solid #ddd9ce;
+      display: grid;
+      grid-template-columns: 4px 1fr;
+      gap: 0 16px;
+    }
+
+    .story:last-child { border-bottom: none; }
+
+    .accent-bar { width: 4px; border-radius: 1px; align-self: stretch; }
+
+    .story-body .kicker { margin-bottom: 6px; }
+
+    .story-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px; font-weight: 600;
+      color: #1a1a2e; line-height: 1.3; margin-bottom: 8px;
+    }
+
+    /* Accent bar colours */
+    .bar-gold    { background: #c9a96e; }
+    .bar-navy    { background: #2a2a4e; }
+    .bar-sage    { background: #2a6a4a; }
+    .bar-crimson { background: #8a1a2e; }
+    .bar-slate   { background: #1a4a8a; }
+    .bar-violet  { background: #5a2a8a; }
+    .bar-teal    { background: #1a6a6a; }
+
+    /* Kicker colours */
+    .k-gold    { color: #8a6020; }
+    .k-sage    { color: #1a5a3a; }
+    .k-crimson { color: #8a1a2e; }
+    .k-slate   { color: #1a3a7a; }
+    .k-violet  { color: #4a1a7a; }
+    .k-navy    { color: #1a1a5e; }
+    .k-teal    { color: #0a5a5a; }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      margin: 4px 44px;
+      padding: 24px 36px;
+      background: #2a2a4e;
+      text-align: center;
+      border: 1.5px solid #1a1a2e;
+    }
+
+    .pull-quote::before {
+      content: '\201C';
+      font-family: 'Great Vibes', cursive;
+      font-size: 56px; color: #c9a96e;
+      line-height: 0.7; display: block; margin-bottom: 10px;
+    }
+
+    .pull-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px; font-style: italic;
+      color: #f0ecdE; line-height: 1.6;
+    }
+
+    .pull-quote cite {
+      display: block; margin-top: 12px;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #c9a96e; font-style: normal;
+    }
+
+    /* ── MARKETS 101 BOX ── */
+    .markets-box {
+      margin: 20px 44px;
+      border: 1.5px solid #1a1a2e;
+      border-top: 4px solid #2a2a4e;
+      background: #ffffff;
+    }
+
+    .markets-box-header {
+      background: #2a2a4e;
+      padding: 10px 22px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .markets-box-header span {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; color: #c9a96e;
+    }
+
+    .markets-box-body { padding: 20px 22px; }
+
+    .markets-box-body p {
+      font-size: 12px; color: #1a1a3e; line-height: 1.65;
+      margin-bottom: 14px; font-weight: 400;
+    }
+
+    .markets-box-body p:last-child { margin-bottom: 0; }
+
+    .markets-box-body strong { font-weight: 600; color: #1a1a2e; }
+
+    .term-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+
+    .term {
+      padding: 10px 12px;
+      background: #f4f3fa;
+      border-left: 3px solid #2a2a4e;
+    }
+
+    .term .t { font-size: 11px; font-weight: 700; color: #1a1a4e; margin-bottom: 3px; }
+    .term .d { font-size: 11px; color: #3a3a5a; line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: linear-gradient(160deg, #1a1a2e 0%, #2a2a4e 100%);
+      padding: 36px 44px;
+      text-align: center;
+      border-top: 2px solid #1a1a2e;
+    }
+
+    .footer .footer-logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 44px; color: #c9a96e;
+    }
+
+    .footer-rule {
+      width: 40px; height: 1px;
+      background: #3a3a6a; margin: 12px auto 16px;
+    }
+
+    .footer p {
+      font-size: 11px; color: #8888a8;
+      line-height: 1.9; font-weight: 400;
+    }
+
+    .footer .next {
+      margin-top: 14px; font-size: 10px;
+      color: #6868a0; letter-spacing: 2px; text-transform: uppercase;
+    }
+
+    .footer .next span { color: #c9a96e; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="overline">Intelligence Brief · AI · Markets · Product</div>
+    <h1>Market Prompt</h1>
+    <div class="subtitle">Daily Edition · AI in Public Markets</div>
+    <div class="meta-row">
+      <span>28 December 2026</span>
+      <div class="sep"></div>
+      <span>Issue No. 208</span>
+      <div class="sep"></div>
+      <span>13 Stories</span>
+    </div>
+  </div>
+
+  <!-- DAILY BANNER -->
+  <div class="daily-banner">
+    <p>⚡ <strong>Daily briefing</strong> — headline signals, model releases, and market-moving AI developments, every morning.</p>
+  </div>
+
+  <!-- OPENING -->
+  <div class="opening-band">
+    <p>Hedge funds are pulling back from AI stocks even as nearly all of them use AI, and Citadel research shows why models need careful testing. Regulators are moving from guidance toward enforcement, and the pragmatic view in finance favours controlled workflows over free-roaming agents.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="num">~20%</div>
+      <div class="desc">AI stocks' share of hedge funds' global exposure, lowest since Aug 2025 (Crypto Briefing, prime-broker data)</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">58%</div>
+      <div class="desc">Best model's exact-day accuracy dating 86,000 stripped news stories (Citadel study, via Hedgeweek)</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">~60%</div>
+      <div class="desc">Share of bank tech budgets absorbed by legacy systems (Bloomberg Intelligence, as summarised in search)</div>
+    </div>
+  </div>
+
+  <!-- ═══ PUBLIC MARKETS ═══ -->
+  <div class="section-header">
+    <div class="pill gold">Public Markets</div>
+    <div class="rule gold"></div>
+  </div>
+
+  <div class="featured">
+    <div class="featured-inner">
+      <div class="kicker k-gold">Lead Story</div>
+      <h2>Citadel Test: Best AI Model Dates 58% of Stripped Market News Exactly</h2>
+      <p>Hedgeweek reports a Citadel quant study asked models to date 86,000 market news stories with dates removed. The best got 58% right to the exact day, which suggests memory of history. Summary only; full paper unread.</p>
+      <div class="callouts">
+        <div class="wim">
+          <div class="label">Why It Matters</div>
+          <p>If a model can recall when events happened, <strong>a backtest may reward memory, not skill.</strong> Analysts will test this, so your evaluation must use events the model has not seen.</p>
+        </div>
+        <div class="research">
+          <div class="label">Research &amp; Think About</div>
+          <ul><li>Find the Citadel study and read its method before citing it</li><li>Design a test using only post-cutoff events</li><li>Ask an engineer how training cutoffs are documented</li></ul>
+        </div>
+      </div>
+      <a href="https://hedgeweek.com/news/tuesday-intel-hedge-funds-embrace-ai-as-citadel-research-warns-models-remember-the-market-too-well">Read at Hedgeweek →</a>
+    </div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-slate"></div>
+      <div class="story-body">
+        <div class="kicker k-slate">Reported Flows</div>
+        <h3>Prime-Broker Data: Hedge Fund AI-Stock Exposure Hits Lowest Since August 2025</h3>
+        <p>Crypto Briefing reports AI stocks fell to about 20% of hedge funds' global exposure and that all net AI purchases since early 2025 were erased by mid-October. The page is undated, so timing is approximate.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Your users trade <strong>around AI, not just with it</strong>. A tool that summarises AI-company news without showing positioning leaves out what moves the stock.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Find the original prime-broker report behind these figures</li><li>Ask a PM how positioning data enters their process</li><li>Which of your product's signals would have flagged this shift?</li></ul>
+          </div>
+        </div>
+        <a href="https://cryptobriefing.com/hedge-fund-ai-stock-exposure-lowest-since-august-2025/">Read at Crypto Briefing →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-gold"></div>
+      <div class="story-body">
+        <div class="kicker k-gold">Performance</div>
+        <h3>Opalesque: Hedge Funds Post a Third Straight Monthly Loss in November</h3>
+        <p>Opalesque's 14 December roundup says funds lost money for a third month while allocators kept hiring. I read only the search summary, not the full page.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Tight performance means <strong>analysts get less time and budget to experiment</strong>. Tools must show time saved or ideas improved quickly.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Read the full roundup and note which strategies lost</li><li>Ask what an analyst would drop to free time for a new tool</li><li>Define one metric that proves value within a month</li></ul>
+          </div>
+        </div>
+        <a href="https://www.opalesque.com/717479/Opalesque_Roundup_Hedge_funds_retreat_from_AI_as747.html">Read at Opalesque →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-slate"></div>
+      <div class="story-body">
+        <div class="kicker k-slate">Human Judgement</div>
+        <h3>Leda Braga: Fully Autonomous AI Hedge Funds Remain a Difficult Prospect</h3>
+        <p>Khaleej Times quotes Systematica's Leda Braga saying markets contain significant randomness and uncertainty, so AI cannot replace human judgement. Only the headline and summary were available to me.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Braga runs a systematic firm, so this is no luddite view. <strong>Design for assisted judgement</strong>, with the PM keeping the final call visible.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Where in an analyst workflow must a human sign off?</li><li>Read the full article for Braga's exact wording</li><li>Compare with how Two Sigma frames human-plus-machine research</li></ul>
+          </div>
+        </div>
+        <a href="https://www.khaleejtimes.com/ai-cannot-replace-human-judgement-in-investment-decisions-hedge-fund-executives-warn">Read at Khaleej Times →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PULL QUOTE -->
+  <div class="pull-quote">
+    <blockquote>Rather than only analysing information or generating content, agentic systems are able to act with autonomy, in real time, on behalf of customers, employees and institutions.</blockquote>
+    <cite>Deloitte UK, AI in Banking &amp; Capital Markets</cite>
+  </div>
+
+  <!-- ═══ PUBLIC MARKETS 101 ═══ -->
+  <div class="section-header" style="margin-top:16px;">
+    <div class="pill teal">Public Markets 101</div>
+    <div class="rule teal"></div>
+  </div>
+
+  <div class="markets-box">
+    <div class="markets-box-header">
+      <span>Essential concepts for your role</span>
+    </div>
+    <div class="markets-box-body">
+      <p>Today's vocabulary covers positioning, risk and testing terms behind this week's stories. Yesterday's terms were Alpha, Overfitting, Drawdown, Volatility, Mandate and Form ADV.</p>
+      <div class="term-grid">
+        <div class="term">
+          <div class="t">Prime Broker</div>
+          <div class="d">The bank that lends to, clears for and reports on a hedge fund. Its data is where stories like AI-exposure shifts come from.</div>
+        </div>
+        <div class="term">
+          <div class="t">Gross vs. Net Exposure</div>
+          <div class="d">Gross adds longs and shorts; net subtracts them. Net shows market direction, gross shows total risk taken.</div>
+        </div>
+        <div class="term">
+          <div class="t">Look-Ahead Bias</div>
+          <div class="d">Using information in a test that wasn't available at the time. A model that remembers history creates it without you noticing.</div>
+        </div>
+        <div class="term">
+          <div class="t">Sharpe Ratio</div>
+          <div class="d">Return per unit of risk, usually excess return divided by volatility. PMs use it to compare strategies with different risk.</div>
+        </div>
+        <div class="term">
+          <div class="t">Herding</div>
+          <div class="d">Many investors acting on similar signals and crowding the same trades. Shared AI tools could raise it.</div>
+        </div>
+        <div class="term">
+          <div class="t">Options</div>
+          <div class="d">Contracts giving the right, not obligation, to buy or sell at a set price. Funds use them to hedge or bet on big moves.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ AGENTIC AI ═══ -->
+  <div class="section-header">
+    <div class="pill sage">Agentic AI</div>
+    <div class="rule sage"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-sage"></div>
+      <div class="story-body">
+        <div class="kicker k-sage">Capital Markets</div>
+        <h3>LSEG: Agentic AI Turns Weeks of Capital Markets Work Into Hours</h3>
+        <p>LSEG says agents can synthesise earnings calls, filings and other data into draft research that analysts review. It argues citations and audit trails belong in from day one. Vendor material.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Analysts forgive drafts, not <strong>unsourced claims</strong>. Citation and audit trail are core features, not extras.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Spec what an audit trail must record for one research draft</li><li>Ask analysts which sources they would never accept unverified</li><li>Treat the "weeks to hours" claim as a hypothesis to test</li></ul>
+          </div>
+        </div>
+        <a href="https://www.lseg.com/en/about-us/new-at-lseg/from-weeks-to-hours-how-agentic-ai-is-re-engineering-capital-markets-workflows">Read at LSEG →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-sage"></div>
+      <div class="story-body">
+        <div class="kicker k-sage">Adoption Reality</div>
+        <h3>CFA Institute: Controlled Workflows Beat Free-Roaming Agents in Finance</h3>
+        <p>The CFA Institute's agentic AI series notes workflow-style automation, with more control and predictability, is likelier to be adopted than highly autonomous agents, because finance is tightly regulated.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Scope is a product decision. <strong>Start with a fixed workflow</strong> and add autonomy only as trust and evidence grow.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>List steps in one analyst task that must never be autonomous</li><li>Read the series page for its worked examples</li><li>Ask compliance what approval an agent action would need</li></ul>
+          </div>
+        </div>
+        <a href="https://rpc.cfainstitute.org/research/the-automation-ahead-content-series/agentic-ai-for-finance">Read at CFA Institute →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-sage"></div>
+      <div class="story-body">
+        <div class="kicker k-sage">Regulators</div>
+        <h3>FCA Is Building Rules for Agentic Finance, Says FinTech Global</h3>
+        <p>FinTech Global's 26 October piece reports the FCA preparing for agentic AI in UK markets. I could read only the headline, so check the FCA's own publications for specifics.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Rules for agents will shape <strong>permissions, logging and accountability</strong> in your design. Better to learn them early than retrofit.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Find the FCA's primary statement behind this article</li><li>Who is the accountable person if an agent errs?</li><li>Draft an action-permission matrix for a research agent</li></ul>
+          </div>
+        </div>
+        <a href="https://fintech.global/2026/10/26/fca-builds-agentic-finance-rules-as-ai-reshapes-uk-markets">Read at FinTech Global →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ REGULATION ═══ -->
+  <div class="section-header">
+    <div class="pill crimson">Regulation</div>
+    <div class="rule crimson"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-crimson"></div>
+      <div class="story-body">
+        <div class="kicker k-crimson">FCA · UK</div>
+        <h3>WilmerHale: FCA's AI-Use Enforcement Stakes Have Risen Over 2026</h3>
+        <p>A 16 December Law360 piece by WilmerHale argues enforcement risk around AI use at UK firms grew this year. I saw only the title, so read it for the cases cited.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Regulatory exposure now shapes <strong>what claims and features you can ship</strong>. Ask legal early which outputs count as advice.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Read the article for named FCA cases</li><li>Map each product output to a regulated or unregulated activity</li><li>Ask compliance how AI claims in marketing get approved</li></ul>
+          </div>
+        </div>
+        <a href="https://www.wilmerhale.com/-/media/files/shared_content/editorial/publications/documents/20261216-law360--fcas-aiuse-enforcement-stakes-have-risen-over-2026.pdf">Read the PDF →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-crimson"></div>
+      <div class="story-body">
+        <div class="kicker k-crimson">Asset Managers · UK</div>
+        <h3>Norton Rose Fulbright: Governance, Herding and Distribution for UK Asset Managers</h3>
+        <p>The November briefing frames AI risk for UK asset managers around governance, herding and distribution. Herding means many firms acting on similar AI signals. Summary level only.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>If many analysts use the same model, <strong>their views may converge</strong>. Product differentiation and diverse inputs become risk controls.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Read the herding section and note its examples</li><li>How would you measure whether users get similar answers?</li><li>What proprietary data keeps your tool's view distinct?</li></ul>
+          </div>
+        </div>
+        <a href="https://www.nortonrosefulbright.com/en/insights/publications/2026/11/governance-herding-and-distribution-what-ai-means-for-uk-asset-managers">Read at Norton Rose Fulbright →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ FROM THE LABS ═══ -->
+  <div class="section-header">
+    <div class="pill navy">From the Labs</div>
+    <div class="rule navy"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-navy"></div>
+      <div class="story-body">
+        <div class="kicker k-navy">Release Pace</div>
+        <h3>Fast Company: Why AI Model Releases Feel Nonstop</h3>
+        <p>Fast Company looks at why new models keep arriving. I could only see the headline, so the reasons are for you to read. Model names in other trackers conflict, so confirm releases on lab pages.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Frequent releases mean <strong>your model choice will be revisited constantly</strong>. Build to swap models, with tests that show what changed.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Read the piece and list its stated causes</li><li>Keep a regression set of real analyst questions</li><li>Verify any model name on the lab's own page</li></ul>
+          </div>
+        </div>
+        <a href="https://fastcompany.com/91611158/why-ai-model-releases-feel-nonstop">Read at Fast Company →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-navy"></div>
+      <div class="story-body">
+        <div class="kicker k-navy">Timeline</div>
+        <h3>Masai School: AI Model Releases 2026, Month by Month From Lab Pages</h3>
+        <p>A month-by-month 2026 timeline built from lab announcement pages, useful for seeing the year's cadence. A secondary source, so verify anything you act on.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>A timeline shows <strong>how often your tool's foundations could shift</strong>. Use it to plan upgrade cycles and contract terms.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Count releases per lab to estimate your upgrade cadence</li><li>Ask engineers what a model swap costs</li><li>Check one entry against the lab's page</li></ul>
+          </div>
+        </div>
+        <a href="https://www.masaischool.com/blog/ai-model-releases-2026-timeline/">Read the timeline →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ AI PRODUCT MANAGEMENT ═══ -->
+  <div class="section-header">
+    <div class="pill violet">AI Product Management</div>
+    <div class="rule violet"></div>
+  </div>
+
+  <div class="stories-grid">
+
+    <div class="story">
+      <div class="accent-bar bar-violet"></div>
+      <div class="story-body">
+        <div class="kicker k-violet">Roadmap</div>
+        <h3>KDnuggets: The Roadmap to Becoming an AI Product Manager in 2026</h3>
+        <p>KDnuggets argues probabilistic outputs rule out simple pass/fail testing, so AI products need evaluation infrastructure. Tools it mentions include Braintrust, PromptFoo and RAGAS.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Binary acceptance tests fail here. <strong>You own the definition of "good enough"</strong> and the evidence for it.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Try one named eval tool on ten analyst questions</li><li>Learn what RAGAS measures for retrieval systems</li><li>Who would validate your gold answers?</li></ul>
+          </div>
+        </div>
+        <a href="https://kdnuggets.com/the-roadmap-to-becoming-an-ai-product-manager-in-2026">Read at KDnuggets →</a>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="accent-bar bar-violet"></div>
+      <div class="story-body">
+        <div class="kicker k-violet">Role Trends</div>
+        <h3>Userpilot: Product Management Trends 2026</h3>
+        <p>Userpilot says the PM role is splitting and the middle is collapsing, citing Marty Cagan that judgement becomes the hardest skill. Vendor blog; pay figures are secondhand.</p>
+        <div class="callouts">
+          <div class="wim">
+            <div class="label">Why It Matters</div>
+            <p>Your edge is <strong>judgement about analyst needs</strong>, which tools cannot supply. Evidence it with validated decisions.</p>
+          </div>
+          <div class="research">
+            <div class="label">Research &amp; Think About</div>
+            <ul><li>Write down three product calls you made on evidence</li><li>Ask who validated each assumption</li><li>Find Cagan's original statement before quoting</li></ul>
+          </div>
+        </div>
+        <a href="https://userpilot.com/blog/product-management-trends-2026/">Read at Userpilot →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">Market Prompt</div>
+    <div class="footer-rule"></div>
+    <p>
+      Market Prompt · AI in Public Markets<br/>
+      Daily briefings, every morning<br/>
+      <span style="color:#5858a0; font-family:monospace;">newsletters/2026-12-28.html</span>
+    </p>
+    <div class="next">Next edition · <span>29 December 2026</span></div>
+  </div>
+
+</div>
+</body>
+</html>
